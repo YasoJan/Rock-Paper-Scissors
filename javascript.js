@@ -118,6 +118,7 @@ Step 6: Write the logic to play the entire game
 2. Move your playRound function and score variables so that they’re declared inside of the new playGame function
 */
 
+/*
 function playGame(){
   for(let i = 0; i < 5; i++){
     let humanChoice = getHumanChoice();
@@ -131,3 +132,9 @@ function playGame(){
 }
 
 playGame();
+*/
+
+const rockButton = document.querySelector(".rock-button");
+rockButton.addEventListener("click", () => {
+  playRound("rock", getComputerChoice());
+});
