@@ -73,7 +73,7 @@ Step 5: Write the logic to play a single round
 function playRound(humanChoice, computerChoice){
   if(humanChoice == "rock"){
     if(computerChoice == "rock"){
-      return "tie!";
+      return "Tie!";
     }
     else if(computerChoice == "paper"){
       computerScore+=1;
@@ -118,33 +118,76 @@ Step 6: Write the logic to play the entire game
 2. Move your playRound function and score variables so that they’re declared inside of the new playGame function
 */
 
-/*
-function playGame(){
-  for(let i = 0; i < 5; i++){
-    let humanChoice = getHumanChoice();
-    let computerChoice = getComputerChoice();
-    prompt(playRound(humanChoice, computerChoice));
-    prompt("Human Choice: " + humanChoice);
-    prompt("Computer Choice: " + computerChoice);
-    prompt("Human score: " + humanScore);
-    prompt("Computer Score: " + computerScore);
-  }
-}
+const display = document.querySelector(".display");
+const statement = document.createElement("h3");
+statement.setAttribute('style', 'white-space: pre;');
+statement.textContent = "Welcome to Rock, Paper, Scissors\r\n";
+statement.textContent+="\r\tPlay a bot up to 5 rounds";
 
-playGame();
-*/
-
-const rockButton = document.querySelector(".rock-button");
+const rockButton = document.querySelector(".rock_button");
 rockButton.addEventListener("click", () => {
-  playRound("rock", getComputerChoice());
-});
+  if(humanScore < 5 && computerScore < 5){
+    statement.textContent = playRound("rock", getComputerChoice()) + "\r\n";
+    statement.textContent+= "Human Score: " + humanScore + "\r\n" + "Computer Score: " + computerScore;
+  }
+  else{
+    if(humanScore > computerScore){
+      statement.textContent = "Game Over: Human Wins!\r\n";
+      statement.textContent+= "Human Score: " + humanScore +  "\r\n" + "Computer Score: " + computerScore;
+    }
+    else if(computerScore > humanScore){
+      statement.textContent = "Game Over: Computer Wins!\r\n";
+      statement.textContent+=  "Human Score: " + humanScore + "\r\n" + "Computer Score: " + computerScore;
+    }
+    else{
+      statement.textContent = "Game Over: Tie!\r\n";
+      statement.textContent+=  "Human Score: " + humanScore + "\r\n" + "Computer Score: " + computerScore;
+    }
+  }
+})
 
-const paperButton = document.querySelector(".paper-button");
+const paperButton = document.querySelector(".paper_button");
 paperButton.addEventListener("click", () => {
-  playRound("paper", getComputerChoice());
-});
+  if(humanScore < 5 && computerScore <5){
+    statement.textContent = playRound("paper", getComputerChoice()) + "\r\n";
+    statement.textContent+=  "Human Score: " + humanScore + "\r\n" + "Computer Score: " + computerScore;
+  }
+  else{
+    if(humanScore > computerScore){
+      statement.textContent = "Game Over: Human Wins!\r\n";
+      statement.textContent+= "Human Score: " + humanScore +  "\r\n" + "Computer Score: " + computerScore;
+    }
+    else if(computerScore > humanScore){
+      statement.textContent = "Game Over: Computer Wins!\r\n";
+      statement.textContent+= "Human Score: " + humanScore + "\r\n" + "Computer Score: " + computerScore;
+    }
+    else{
+      statement.textContent = "Game Over: Tie!\r\n";
+      statement.textContent+= "Human Score: " + humanScore + "\r\n" + "Computer Score: " + computerScore;
+    }
+  }
+})
 
-const scissorsButton = document.querySelector(".scissors-button");
+
+const scissorsButton = document.querySelector(".scissors_button");
 scissorsButton.addEventListener("click", () => {
-  playRound("scissors", getComputerChoice());
-});
+  if(humanScore < 5 && computerScore <5){
+    statement.textContent = playRound("scissors", getComputerChoice()) + "\r\n";
+    statement.textContent+= "Human Score: " + humanScore + "\r\n" + "Computer Score: " + computerScore;
+  }
+  else{
+    if(humanScore > computerScore){
+      statement.textContent = "Game Over: Human Wins!\r\n";
+      statement.textContent+= "Human Score: " + humanScore +  "\r\n" + "Computer Score: " + computerScore;
+    }
+    else if(computerScore > humanScore){
+      statement.textContent = "Game Over: Computer Wins!\r\n";
+      statement.textContent+= "Human Score: " + humanScore + "\r\n" + "Computer Score: " + computerScore;
+    }
+    else{
+      statement.textContent = "Game Over: Tie!\r\n";
+      statement.textContent+= "Human Score: " + humanScore + "\r\n" + "Computer Score: " + computerScore;
+    }
+  }
+})
+display.appendChild(statement);
